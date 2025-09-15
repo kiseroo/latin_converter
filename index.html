@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latin to Cyrillic Mongolian Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Latin to Cyrillic Mongolian Converter</h1>
+        <p class="subtitle">Latin to Cyrillic Mongolian Converter</p>
+        
+        <div class="converter-section">
+            <div class="input-group">
+                <label class="input-label">Latin Mongolian Text</label>
+                <textarea 
+                    id="latinInput" 
+                    class="text-input" 
+                    placeholder="Type Latin Mongolian text here... (e.g., sain baina uu)"
+                    oninput="convertToCyrillic()"
+                    onkeydown="autoResize(this)"
+                    onpaste="setTimeout(() => convertToCyrillic(), 10)"
+                ></textarea>
+                <div class="char-count" id="inputCount">0 characters</div>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Cyrillic Mongolian Text</label>
+                <textarea 
+                    id="cyrillicOutput" 
+                    class="text-output" 
+                    readonly 
+                    placeholder="Cyrillic conversion will appear here..."
+                ></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                    <div class="char-count" id="outputCount">0 characters</div>
+                    <button id="copyButton" class="copy-btn" onclick="copyToClipboard()">📋 Copy Text</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="example-section">
+            <h3 class="example-title">Character Mappings</h3>
+            <div class="mapping-grid">
+                <div class="mapping-item">
+                    <div class="latin-text">ts</div>
+                    <div class="cyrillic-text">ц</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">sh</div>
+                    <div class="cyrillic-text">ш</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">ch</div>
+                    <div class="cyrillic-text">ч</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">yu</div>
+                    <div class="cyrillic-text">ю</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">ya</div>
+                    <div class="cyrillic-text">я</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">yo</div>
+                    <div class="cyrillic-text">ё</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">ye</div>
+                    <div class="cyrillic-text">е</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">ee</div>
+                    <div class="cyrillic-text">ээ</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">oo</div>
+                    <div class="cyrillic-text">оо</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">q</div>
+                    <div class="cyrillic-text">ү</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">oe</div>
+                    <div class="cyrillic-text">ө</div>
+                </div>
+                <div class="mapping-item">
+                    <div class="latin-text">'</div>
+                    <div class="cyrillic-text">ь</div>
+                </div>
+            </div>
+            
+            <div class="example-demo">
+                <div class="demo-input">Example: "Sain baina uu"</div>
+                <div class="demo-output">Output: "Сайн байна уу"</div>
+            </div>
+            
+            <div class="example-demo">
+                <div class="demo-input">Using "ye" for е: "yeren khel"</div>
+                <div class="demo-output">Output: "ерен хел"</div>
+            </div>
+            
+            <div class="example-demo">
+                <div class="demo-input">Mongolian letters: "suur oe q"</div>
+                <div class="demo-output">Output: "суур ө ү"</div>
+            </div>
+            
+            <div class="example-demo">
+                <div class="demo-input">Soft Sign Example: "khon'"</div>
+                <div class="demo-output">Output: "хонь"</div>
+            </div>
+            
+            <div class="example-demo">
+                <div class="demo-input">Case Preserved: "MONGOL ULS"</div>
+                <div class="demo-output">Output: "МОНГОЛ УЛС"</div>
+            </div>
+        </div>
+
+        <div class="example-section">
+            <h3 class="example-title">Complete Alphabet Reference</h3>
+            <div class="alphabet-grid">
+                <div class="alphabet-category">
+                    <h4 class="category-title">Vowels</h4>
+                    <div class="letter-grid">
+                        <div class="letter-item"><span class="latin">a</span> → <span class="cyrillic">а</span></div>
+                        <div class="letter-item"><span class="latin">e</span> → <span class="cyrillic">э</span></div>
+                        <div class="letter-item"><span class="latin">ye</span> → <span class="cyrillic">е</span></div>
+                        <div class="letter-item"><span class="latin">i</span> → <span class="cyrillic">и</span></div>
+                        <div class="letter-item"><span class="latin">o</span> → <span class="cyrillic">о</span></div>
+                        <div class="letter-item"><span class="latin">oe</span> → <span class="cyrillic">ө</span></div>
+                        <div class="letter-item"><span class="latin">u</span> → <span class="cyrillic">у</span></div>
+                        <div class="letter-item"><span class="latin">q</span> → <span class="cyrillic">ү</span></div>
+                        <div class="letter-item"><span class="latin">ee</span> → <span class="cyrillic">ээ</span></div>
+                        <div class="letter-item"><span class="latin">oo</span> → <span class="cyrillic">оо</span></div>
+                    </div>
+                </div>
+                
+                <div class="alphabet-category">
+                    <h4 class="category-title">Consonants</h4>
+                    <div class="letter-grid">
+                        <div class="letter-item"><span class="latin">b</span> → <span class="cyrillic">б</span></div>
+                        <div class="letter-item"><span class="latin">v</span> → <span class="cyrillic">в</span></div>
+                        <div class="letter-item"><span class="latin">g</span> → <span class="cyrillic">г</span></div>
+                        <div class="letter-item"><span class="latin">d</span> → <span class="cyrillic">д</span></div>
+                        <div class="letter-item"><span class="latin">z</span> → <span class="cyrillic">з</span></div>
+                        <div class="letter-item"><span class="latin">y</span> → <span class="cyrillic">й</span></div>
+                        <div class="letter-item"><span class="latin">k</span> → <span class="cyrillic">к</span></div>
+                        <div class="letter-item"><span class="latin">l</span> → <span class="cyrillic">л</span></div>
+                        <div class="letter-item"><span class="latin">m</span> → <span class="cyrillic">м</span></div>
+                        <div class="letter-item"><span class="latin">n</span> → <span class="cyrillic">н</span></div>
+                        <div class="letter-item"><span class="latin">p</span> → <span class="cyrillic">п</span></div>
+                        <div class="letter-item"><span class="latin">r</span> → <span class="cyrillic">р</span></div>
+                        <div class="letter-item"><span class="latin">s</span> → <span class="cyrillic">с</span></div>
+                        <div class="letter-item"><span class="latin">t</span> → <span class="cyrillic">т</span></div>
+                        <div class="letter-item"><span class="latin">f</span> → <span class="cyrillic">ф</span></div>
+                        <div class="letter-item"><span class="latin">h</span> → <span class="cyrillic">х</span></div>
+                        <div class="letter-item"><span class="latin">c</span> → <span class="cyrillic">ц</span></div>
+                        <div class="letter-item"><span class="latin">w</span> → <span class="cyrillic">в</span></div>
+                        <div class="letter-item"><span class="latin">'</span> → <span class="cyrillic">ь</span></div>
+                    </div>
+                </div>
+                
+                <div class="alphabet-category">
+                    <h4 class="category-title">Special Combinations</h4>
+                    <div class="letter-grid">
+                        <div class="letter-item"><span class="latin">ts</span> → <span class="cyrillic">ц</span></div>
+                        <div class="letter-item"><span class="latin">sh</span> → <span class="cyrillic">ш</span></div>
+                        <div class="letter-item"><span class="latin">ch</span> → <span class="cyrillic">ч</span></div>
+                        <div class="letter-item"><span class="latin">zh</span> → <span class="cyrillic">ж</span></div>
+                        <div class="letter-item"><span class="latin">kh</span> → <span class="cyrillic">х</span></div>
+                        <div class="letter-item"><span class="latin">yu</span> → <span class="cyrillic">ю</span></div>
+                        <div class="letter-item"><span class="latin">ya</span> → <span class="cyrillic">я</span></div>
+                        <div class="letter-item"><span class="latin">yo</span> → <span class="cyrillic">ё</span></div>
+                        <div class="letter-item"><span class="latin">ye</span> → <span class="cyrillic">е</span></div>
+                        <div class="letter-item"><span class="latin">q</span> → <span class="cyrillic">ү</span></div>
+                        <div class="letter-item"><span class="latin">oe</span> → <span class="cyrillic">ө</span></div>
+                        <div class="letter-item"><span class="latin">ee</span> → <span class="cyrillic">ээ</span></div>
+                    </div>
+                </div>
+                
+                <div class="alphabet-category">
+                    <h4 class="category-title">Common Diphthongs</h4>
+                    <div class="letter-grid">
+                        <div class="letter-item"><span class="latin">ai</span> → <span class="cyrillic">ай</span></div>
+                        <div class="letter-item"><span class="latin">ei</span> → <span class="cyrillic">эй</span></div>
+                        <div class="letter-item"><span class="latin">oi</span> → <span class="cyrillic">ой</span></div>
+                        <div class="letter-item"><span class="latin">ui</span> → <span class="cyrillic">уй</span></div>
+                        <div class="letter-item"><span class="latin">iy</span> → <span class="cyrillic">ий</span></div>
+                        <div class="letter-item"><span class="latin">yi</span> → <span class="cyrillic">йи</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="limit-info">
+                <strong>Text Limit:</strong> No character limit - you can convert text of any length!
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
